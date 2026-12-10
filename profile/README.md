@@ -9,14 +9,14 @@
 
 <table>
   <tr>
-    <td width="46"><img src="media/srez.png" width="36" height="36" alt=""></td>
-    <td><strong>Срез</strong><br>Снимки, разметка и запись экрана.</td>
-    <td><a href="https://github.com/svlktv/srez/releases/latest">Скачать Срез</a></td>
+    <td width="55"><img src="media/srez.png" width="42" height="42" alt=""></td>
+    <td width="440"><strong>Срез</strong><br>Снимки, разметка и запись экрана.</td>
+    <td align="right" width="135"><a href="https://github.com/svlktv/srez/releases/latest"><img src="media/download.png" alt="Скачать Срез" width="112" height="34"></a></td>
   </tr>
   <tr>
-    <td width="46"><img src="media/clip.png" width="36" height="36" alt=""></td>
-    <td><strong>Буфер</strong><br>История скопированного с поиском.</td>
-    <td><a href="https://github.com/svlktv/buffer/releases/latest">Скачать Буфер</a></td>
+    <td width="55"><img src="media/clip.png" width="42" height="42" alt=""></td>
+    <td width="440"><strong>Буфер</strong><br>История скопированного с поиском.</td>
+    <td align="right" width="135"><a href="https://github.com/svlktv/buffer/releases/latest"><img src="media/download.png" alt="Скачать Буфер" width="112" height="34"></a></td>
   </tr>
 </table>
 
