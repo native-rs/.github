@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="media/banner.webp" width="960" alt="native. · Windows, refined.">
+  <img src="media/banner.gif" width="920" alt="native. · Windows, refined.">
 </p>
 
 <h1 align="center">native.</h1>

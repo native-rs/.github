@@ -1,4 +1,4 @@
-<p align="center"><img src="profile/media/banner.webp" width="960" alt="native. · Windows, refined."></p>
+<p align="center"><img src="profile/media/banner.gif" width="920" alt="native. · Windows, refined."></p>
 
 # native.
 
