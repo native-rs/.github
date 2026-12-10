@@ -2,7 +2,7 @@
   <a href="media/family-motion.webp">
     <picture>
       <source media="(prefers-reduced-motion: no-preference)" srcset="media/family-motion.webp" type="image/webp">
-      <img src="media/family.png" alt="native. · Windows, refined. · Вся линейка инструментов Windows" width="1120" height="408">
+      <img src="media/family.png" alt="native. · Windows, refined. · Вся линейка инструментов Windows" width="1120">
     </picture>
   </a>
 </p>
