@@ -1,8 +1,8 @@
 <p align="center">
-  <a href="media/family-motion.webp">
+  <a href="media/showcase.webp">
     <picture>
-      <source media="(prefers-reduced-motion: no-preference)" srcset="media/family-motion.webp" type="image/webp">
-      <img src="media/family.png" alt="native. · Windows, refined. · Вся линейка инструментов Windows" width="1120">
+      <source media="(prefers-reduced-motion: no-preference)" srcset="media/showcase.webp" type="image/webp">
+      <img src="media/showcase.png" alt="native. · Windows, refined. · Вся линейка инструментов Windows" width="1280">
     </picture>
   </a>
 </p>
@@ -25,11 +25,17 @@
 
 ## Компоненты
 
+### Приложения
+
 <table>
   <tr><td align="center" valign="top" width="25%"><img src="media/srez.png" width="65" height="65" alt=""><br><strong>Срез</strong><br>Захват экрана, разметка и запись из одной панели.</td><td align="center" valign="top" width="25%"><img src="media/clip.png" width="65" height="65" alt=""><br><strong>Clip</strong><br>Найти и вернуть то, что скопировал раньше.</td><td align="center" valign="top" width="25%"><img src="media/path.png" width="65" height="65" alt=""><br><strong>Path</strong><br>Файловый менеджер для рабочих папок.</td><td align="center" valign="top" width="25%"><img src="media/flow.png" width="65" height="65" alt=""><br><strong>Flow</strong><br>Прогресс, конфликты и результат копирования.</td></tr>
   <tr><td align="center" valign="top" width="25%"><img src="media/shift.png" width="65" height="65" alt=""><br><strong>Shift</strong><br>Раскладка окон с клавиатуры.</td><td align="center" valign="top" width="25%"><img src="media/ctrl.png" width="65" height="65" alt=""><br><strong>Ctrl</strong><br>Частые настройки поверх рабочего стола.</td><td align="center" valign="top" width="25%"><img src="media/run.png" width="65" height="65" alt=""><br><strong>Run</strong><br>Приложения и команды с одной строки.</td><td align="center" valign="top" width="25%"><img src="media/hub.png" width="65" height="65" alt=""><br><strong>Hub</strong><br>Установка, запуск и обновления приложений.</td></tr>
-  <tr><td align="center" valign="top" width="25%"><img src="media/bridge.png" width="65" height="65" alt=""><br><strong>Bridge</strong><br>Связь приложений с Windows.</td><td align="center" valign="top" width="25%"><img src="media/sdk.png" width="65" height="65" alt=""><br><strong>SDK</strong><br>Общие библиотеки на Rust.</td><td align="center" valign="top" width="25%"><img src="media/design.png" width="65" height="65" alt=""><br><strong>Design</strong><br>3D-знаки и визуальная система.</td><td align="center" valign="top" width="25%"><img src="media/website.png" width="65" height="65" alt=""><br><strong>Website</strong><br>Каталог утилит и загрузок.</td></tr>
-  <tr><td align="center" valign="top" width="25%"><img src="media/benchmarks.png" width="65" height="65" alt=""><br><strong>Benchmarks</strong><br>Замеры запуска, скорости и памяти.</td></tr>
+</table>
+
+### Основа
+
+<table>
+  <tr><td align="center" valign="top" width="20%"><img src="media/bridge.png" width="65" height="65" alt=""><br><strong>Bridge</strong><br>Связь приложений с Windows.</td><td align="center" valign="top" width="20%"><img src="media/sdk.png" width="65" height="65" alt=""><br><strong>SDK</strong><br>Общие библиотеки на Rust.</td><td align="center" valign="top" width="20%"><img src="media/design.png" width="65" height="65" alt=""><br><strong>Design</strong><br>3D-знаки и визуальная система.</td><td align="center" valign="top" width="20%"><img src="media/website.png" width="65" height="65" alt=""><br><strong>Website</strong><br>Каталог утилит и загрузок.</td><td align="center" valign="top" width="20%"><img src="media/benchmarks.png" width="65" height="65" alt=""><br><strong>Benchmarks</strong><br>Замеры запуска, скорости и памяти.</td></tr>
 </table>
 
 ## Срез и Буфер
