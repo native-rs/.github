@@ -1,31 +1,33 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./media/hero-dark.png" />
-  <source media="(prefers-color-scheme: light)" srcset="./media/hero-light.png" />
-  <img alt="native. — Clean Native компоненты Windows 11 на Rust и GPUI" src="./media/hero-light.png" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="./media/org-dark.svg">
+  <img src="./media/org-light.svg" alt="native. — утилиты для Windows 11 на Rust" width="100%">
 </picture>
 
-<br/>
+Набор утилит для Windows 11, которые заменяют штатные инструменты системы. Написаны на Rust и GPUI, выглядят как одно целое и работают через общий системный слой.
 
-## Экосистема компонентов
+Всё в разработке. Готовых сборок пока нет.
 
-Все утилиты **native.** строятся на общей визуальной системе **Clean Native Windows 11** (Mica Alt, нейтральная палитра без синего, `Segoe UI Variable`, единые иконки) поверх **Rust + GPUI** и общего системного слоя `bridge`.
+## Компоненты
 
-| | Компонент | Что заменяет в Windows | Статус |
-| :---: | :--- | :--- | :--- |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="./media/path-dark.svg" /><img src="./media/path-light.svg" width="28" height="28" alt="Path" /></picture> | **Path** | Файловый менеджер (Проводник) | В разработке |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="./media/clip-dark.svg" /><img src="./media/clip-light.svg" width="28" height="28" alt="Clip" /></picture> | **Clip** | История буфера обмена (`Win+V`) | В разработке · прототип [Buffer](https://github.com/svlktv/buffer/releases/latest) |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="./media/run-dark.svg" /><img src="./media/run-light.svg" width="28" height="28" alt="Run" /></picture> | **Run** | Быстрый запуск и поиск (`Win+R`) | В разработке |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="./media/ctrl-dark.svg" /><img src="./media/ctrl-light.svg" width="28" height="28" alt="Ctrl" /></picture> | **Ctrl** | Центр быстрых настроек (звук, яркость, сети) | В разработке |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="./media/shift-dark.svg" /><img src="./media/shift-light.svg" width="28" height="28" alt="Shift" /></picture> | **Shift** | Раскладка и сетка окон | В разработке |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="./media/flow-dark.svg" /><img src="./media/flow-light.svg" width="28" height="28" alt="Flow" /></picture> | **Flow** | Копирование, перенос и очереди файловых операций | В разработке |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="./media/srez-dark.svg" /><img src="./media/srez-light.svg" width="28" height="28" alt="Srez" /></picture> | **Srez** | Скриншоты и аннотации | В разработке · прототип [Srez](https://github.com/svlktv/srez/releases/latest) |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="./media/hub-dark.svg" /><img src="./media/hub-light.svg" width="28" height="28" alt="Hub" /></picture> | **Hub** | Единый установщик и менеджер обновлений | В разработке |
+| | Компонент | Что делает |
+| :---: | :--- | :--- |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="./media/path-dark.svg"><img src="./media/path-light.svg" width="24" height="24" alt=""></picture> | **Path** | Файловый менеджер |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="./media/clip-dark.svg"><img src="./media/clip-light.svg" width="24" height="24" alt=""></picture> | **Clip** | История буфера обмена |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="./media/run-dark.svg"><img src="./media/run-light.svg" width="24" height="24" alt=""></picture> | **Run** | Запуск программ и поиск |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="./media/ctrl-dark.svg"><img src="./media/ctrl-light.svg" width="24" height="24" alt=""></picture> | **Ctrl** | Быстрые настройки: звук, яркость, сеть |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="./media/shift-dark.svg"><img src="./media/shift-light.svg" width="24" height="24" alt=""></picture> | **Shift** | Раскладка окон |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="./media/flow-dark.svg"><img src="./media/flow-light.svg" width="24" height="24" alt=""></picture> | **Flow** | Копирование и перенос файлов, очередь операций |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="./media/srez-dark.svg"><img src="./media/srez-light.svg" width="24" height="24" alt=""></picture> | **Srez** | Снимки экрана и пометки |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="./media/hub-dark.svg"><img src="./media/hub-light.svg" width="24" height="24" alt=""></picture> | **Hub** | Установка и обновление компонентов |
 
-## Фундамент платформы
+Ранние прототипы на прежней основе: [Srez](https://github.com/svlktv/srez/releases/latest) и [Buffer](https://github.com/svlktv/buffer/releases/latest), из которого вырастет Clip.
 
-| Слой | Зона ответственности |
-| :--- | :--- |
-| **Design** | Единые токены Clean Native Windows 11 (`light` + `dark` + `Mica Alt`), спецификация `INTERFACE.md`, логотипы и SVG-иконки |
-| **Bridge** | Тонкий Win32-слой: Named Pipe IPC с изоляцией по сессиям, глобальные хоткеи, трей, автозапуск, DWM Mica и single-instance |
-| **SDK** | Workspace на Rust: GPUI UI-кит (`native-ui`), конфиги (`native-config`), контракты (`native-contracts`), ФС (`native-fs`), релизы (`native-release`), диагностика (`native-diagnostics`) |
-| **Benchmarks** | Замеры холодного старта, памяти и задержки отклика относительно штатных компонентов Windows |
+## Основа
+
+| | Слой | Что в нём |
+| :---: | :--- | :--- |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="./media/design-dark.svg"><img src="./media/design-light.svg" width="24" height="24" alt=""></picture> | `design` | Токены, правила интерфейса и айдентика |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="./media/sdk-dark.svg"><img src="./media/sdk-light.svg" width="24" height="24" alt=""></picture> | `sdk` | Общие Rust-библиотеки и набор GPUI-компонентов |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="./media/bridge-dark.svg"><img src="./media/bridge-light.svg" width="24" height="24" alt=""></picture> | `bridge` | Интеграция с Windows и локальный IPC |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="./media/benchmarks-dark.svg"><img src="./media/benchmarks-light.svg" width="24" height="24" alt=""></picture> | `benchmarks` | Воспроизводимые замеры |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="./media/website-dark.svg"><img src="./media/website-light.svg" width="24" height="24" alt=""></picture> | `website` | Сайт и загрузки |

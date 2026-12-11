@@ -1,11 +1,6 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="profile/media/hero-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="profile/media/hero-light.png">
-    <img src="profile/media/hero-light.png" alt="native. - быстрые утилиты для Windows на Rust" width="100%">
-  </picture>
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/media/org-dark.svg">
+  <img src="profile/media/org-light.svg" alt="native. — утилиты для Windows 11 на Rust" width="100%">
+</picture>
 
-# native.
-
-[Открыть профиль организации и каталог утилит](https://github.com/native-rs).
+Профиль организации [native-rs](https://github.com/native-rs). Баннер и значки собираются в репозитории `design` командой `python3 brand/generate_assets.py` и копируются в `profile/media`.
