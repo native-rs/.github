@@ -1,12 +1,6 @@
-<p align="center">
-  <a href="profile/media/showcase.webp">
-    <picture>
-      <source media="(prefers-reduced-motion: no-preference)" srcset="profile/media/showcase.webp" type="image/webp">
-      <img src="profile/media/showcase.png" alt="native. · Windows, refined." width="1280">
-    </picture>
-  </a>
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/media/org-dark.svg">
+  <img src="profile/media/org-light.svg" alt="native. — утилиты для Windows 11 на Rust" width="100%">
+</picture>
 
-# native.
-
-[Открыть каталог и публичный Overview](https://github.com/native-rs).
+Профиль организации [native-rs](https://github.com/native-rs). Баннер и знаки компонентов взяты из репозитория `design` и лежат в `profile/media`.
