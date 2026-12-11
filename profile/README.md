@@ -3,9 +3,14 @@
   <img src="./media/org-light.svg" alt="native. — утилиты для Windows 11 на Rust" width="100%">
 </picture>
 
-Набор утилит для Windows 11, которые заменяют штатные инструменты системы. Написаны на Rust и GPUI, выглядят как одно целое и работают через общий системный слой.
+Утилиты для Windows 11 на Rust. У компонентов общий стиль и общие библиотеки.
 
-Всё в разработке. Готовых сборок пока нет.
+## Скачать
+
+| Утилита | Выпуск |
+| --- | --- |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="./media/srez-dark.svg"><img src="./media/srez-light.svg" width="24" height="24" alt=""></picture> **Срез** | [Скачать для Windows](https://github.com/svlktv/srez/releases/latest) |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="./media/clip-dark.svg"><img src="./media/clip-light.svg" width="24" height="24" alt=""></picture> **Буфер** | [Скачать для Windows](https://github.com/svlktv/buffer/releases/latest) |
 
 ## Компоненты
 
@@ -20,7 +25,7 @@
 | <picture><source media="(prefers-color-scheme: dark)" srcset="./media/srez-dark.svg"><img src="./media/srez-light.svg" width="24" height="24" alt=""></picture> | **Srez** | Снимки экрана и пометки |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="./media/hub-dark.svg"><img src="./media/hub-light.svg" width="24" height="24" alt=""></picture> | **Hub** | Установка и обновление компонентов |
 
-Ранние прототипы на прежней основе: [Srez](https://github.com/svlktv/srez/releases/latest) и [Buffer](https://github.com/svlktv/buffer/releases/latest), из которого вырастет Clip.
+Clip продолжит развитие Буфера.
 
 ## Основа
 
