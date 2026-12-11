@@ -1,80 +1,31 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="media/hero-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="media/hero-light.png">
-    <img src="media/hero-light.png" alt="native. - быстрые утилиты для Windows на Rust" width="100%">
-  </picture>
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./media/hero-dark.png" />
+  <source media="(prefers-color-scheme: light)" srcset="./media/hero-light.png" />
+  <img alt="native. — Clean Native компоненты Windows 11 на Rust и GPUI" src="./media/hero-light.png" width="100%" />
+</picture>
 
-**native.** собирает повседневные утилиты Windows в одну быструю экосистему на Rust и GPUI: единый визуальный язык, мгновенный отклик по хоткею и минимум нагрузки в фоне.
+<br/>
 
-## Доступно сейчас
+## Экосистема компонентов
 
-<table>
-  <tr>
-    <td width="52" align="center">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="media/icon-srez-dark.svg">
-        <img src="media/icon-srez-light.svg" width="36" height="36" alt="Срез">
-      </picture>
-    </td>
-    <td>
-      <strong>Срез</strong><br>
-      Снимки области, разметка и запись экрана в одном быстром оверлее.
-    </td>
-    <td align="right" width="160">
-      <a href="https://github.com/svlktv/srez/releases/latest"><strong>Скачать релиз →</strong></a>
-    </td>
-  </tr>
-  <tr>
-    <td width="52" align="center">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="media/icon-clip-dark.svg">
-        <img src="media/icon-clip-light.svg" width="36" height="36" alt="Буфер">
-      </picture>
-    </td>
-    <td>
-      <strong>Буфер</strong><br>
-      Локальная история буфера обмена по <code>Win + V</code> с поиском и вставкой в один клик.
-    </td>
-    <td align="right" width="160">
-      <a href="https://github.com/svlktv/buffer/releases/latest"><strong>Скачать релиз →</strong></a>
-    </td>
-  </tr>
-</table>
+Все утилиты **native.** строятся на общей визуальной системе **Clean Native Windows 11** (Mica Alt, нейтральная палитра без синего, `Segoe UI Variable`, единые иконки) поверх **Rust + GPUI** и общего системного слоя `bridge`.
 
-## Компоненты
+| | Компонент | Что заменяет в Windows | Статус |
+| :---: | :--- | :--- | :--- |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="./media/path-dark.svg" /><img src="./media/path-light.svg" width="28" height="28" alt="Path" /></picture> | **Path** | Файловый менеджер (Проводник) | В разработке |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="./media/clip-dark.svg" /><img src="./media/clip-light.svg" width="28" height="28" alt="Clip" /></picture> | **Clip** | История буфера обмена (`Win+V`) | В разработке · прототип [Buffer](https://github.com/svlktv/buffer/releases/latest) |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="./media/run-dark.svg" /><img src="./media/run-light.svg" width="28" height="28" alt="Run" /></picture> | **Run** | Быстрый запуск и поиск (`Win+R`) | В разработке |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="./media/ctrl-dark.svg" /><img src="./media/ctrl-light.svg" width="28" height="28" alt="Ctrl" /></picture> | **Ctrl** | Центр быстрых настроек (звук, яркость, сети) | В разработке |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="./media/shift-dark.svg" /><img src="./media/shift-light.svg" width="28" height="28" alt="Shift" /></picture> | **Shift** | Раскладка и сетка окон | В разработке |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="./media/flow-dark.svg" /><img src="./media/flow-light.svg" width="28" height="28" alt="Flow" /></picture> | **Flow** | Копирование, перенос и очереди файловых операций | В разработке |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="./media/srez-dark.svg" /><img src="./media/srez-light.svg" width="28" height="28" alt="Srez" /></picture> | **Srez** | Скриншоты и аннотации | В разработке · прототип [Srez](https://github.com/svlktv/srez/releases/latest) |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="./media/hub-dark.svg" /><img src="./media/hub-light.svg" width="28" height="28" alt="Hub" /></picture> | **Hub** | Единый установщик и менеджер обновлений | В разработке |
 
-| Компонент | Задача | Хоткей / точка входа | Статус |
-| --- | --- | --- | --- |
-| **Srez** | Снимки, разметка и запись экрана | `PrintScreen` | переезд в native. |
-| **Clip** | История скопированного, продолжение Буфера | `Win + V` | в разработке |
-| **Path** | Быстрый файловый менеджер без фризов | `Win + E` | в разработке |
-| **Flow** | Очереди переноса файлов и разбор конфликтов | из Path / Shell | в разработке |
-| **Shift** | Раскладка окон по сетке на рабочем столе | `Win + стрелки` | в разработке |
-| **Ctrl** | Быстрая панель системных настроек и устройств | трей / хоткей | в разработке |
-| **Run** | Командная палитра для запуска приложений и действий | `Alt + Space` | в разработке |
-| **Hub** | Единая установка, обновления и настройка семейства | центр native. | в разработке |
+## Фундамент платформы
 
-## Основа экосистемы
-
-Все утилиты строятся на общих библиотеках и единой дизайн-системе, чтобы не дублировать системный код и держать один уровень скорости.
-
-| Репозиторий | Роль |
-| --- | --- |
-| **design** | Токены светлой и темной темы, типографика, правила clean native интерфейсов |
-| **bridge** | Связь с Windows (DWM, Mica, хоткеи, трей) и локальный IPC между утилитами |
-| **sdk** | Общие Rust-крейты: UI-слой на GPUI, конфиги, контракты, файловые примитивы, релизы |
-| **benchmarks** | Повторяемые замеры холодного старта, отклика и памяти против штатных утилит Windows |
-| **website** | Каталог утилит, документация и прямые загрузки |
-
-<details>
-<summary>English</summary>
-
-<br>
-
-**native.** is an open-source family of fast Windows utilities written in Rust and GPUI, sharing one clean native design system and a lightweight background bridge.
-
-Currently available: [Srez](https://github.com/svlktv/srez/releases/latest) (screenshots, annotations, and screen recording) and [Buffer](https://github.com/svlktv/buffer/releases/latest) (searchable local clipboard history; its next generation inside native. is **Clip**).
-
-</details>
+| Слой | Зона ответственности |
+| :--- | :--- |
+| **Design** | Единые токены Clean Native Windows 11 (`light` + `dark` + `Mica Alt`), спецификация `INTERFACE.md`, логотипы и SVG-иконки |
+| **Bridge** | Тонкий Win32-слой: Named Pipe IPC с изоляцией по сессиям, глобальные хоткеи, трей, автозапуск, DWM Mica и single-instance |
+| **SDK** | Workspace на Rust: GPUI UI-кит (`native-ui`), конфиги (`native-config`), контракты (`native-contracts`), ФС (`native-fs`), релизы (`native-release`), диагностика (`native-diagnostics`) |
+| **Benchmarks** | Замеры холодного старта, памяти и задержки отклика относительно штатных компонентов Windows |
