@@ -3,7 +3,7 @@
   <img src="./media/org-light.svg" alt="native. — утилиты для Windows 11 на Rust" width="100%">
 </picture>
 
-Утилиты для Windows 11 на Rust. У компонентов общий стиль и общие библиотеки.
+Инструменты для Windows 11. Сними фрагмент экрана, отметь важное и вернись к тому, что скопировал раньше.
 
 ## Скачать
 
@@ -14,6 +14,8 @@
 
 ## Компоненты
 
+В каталоге собраны и выпущенные программы, и планы. Публичные установщики есть у двух утилит из таблицы выше.
+
 | | Компонент | Что делает |
 | :---: | :--- | :--- |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="./media/path-dark.svg"><img src="./media/path-light.svg" width="24" height="24" alt=""></picture> | **Path** | Файловый менеджер |
@@ -21,11 +23,12 @@
 | <picture><source media="(prefers-color-scheme: dark)" srcset="./media/run-dark.svg"><img src="./media/run-light.svg" width="24" height="24" alt=""></picture> | **Run** | Запуск программ и поиск |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="./media/ctrl-dark.svg"><img src="./media/ctrl-light.svg" width="24" height="24" alt=""></picture> | **Ctrl** | Быстрые настройки: звук, яркость, сеть |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="./media/shift-dark.svg"><img src="./media/shift-light.svg" width="24" height="24" alt=""></picture> | **Shift** | Раскладка окон |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="./media/pack-dark.svg"><img src="./media/pack-light.svg" width="24" height="24" alt=""></picture> | **Pack** | Просмотр, создание и распаковка ZIP |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="./media/flow-dark.svg"><img src="./media/flow-light.svg" width="24" height="24" alt=""></picture> | **Flow** | Копирование и перенос файлов, очередь операций |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="./media/srez-dark.svg"><img src="./media/srez-light.svg" width="24" height="24" alt=""></picture> | **Srez** | Снимки экрана и пометки |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="./media/srez-dark.svg"><img src="./media/srez-light.svg" width="24" height="24" alt=""></picture> | **Srez** | Снимки, разметка и запись экрана |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="./media/hub-dark.svg"><img src="./media/hub-light.svg" width="24" height="24" alt=""></picture> | **Hub** | Установка и обновление компонентов |
 
-Clip продолжит развитие Буфера.
+Срез доступен по ссылке выше. Clip продолжит развитие Буфера. Path и Pack проходят закрытую проверку.
 
 ## Основа
 
