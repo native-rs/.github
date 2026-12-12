@@ -1,0 +1,94 @@
+name: Check published Hub and Clip
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/preview-upgrade.yml']
+permissions: {}
+jobs:
+  upgrade:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - name: Install public Preview over the first bundle and check both registrations
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $hub = "$env:LOCALAPPDATA\Programs\native\Hub Preview"
+          $clip = "$env:LOCALAPPDATA\Programs\native\Clip Preview"
+          $registry = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall'
+          function Install-Preview($path, $digest, $product, $version) {
+            if ($product -notin @('Hub','Clip')) { throw 'Unknown product' }
+            if ($digest -notmatch '^[a-f0-9]{64}$' -or (Get-FileHash -LiteralPath $path).Hash -ne $digest) {
+              throw "Invalid digest for $product $version"
+            }
+            $p = Start-Process -FilePath $path -ArgumentList '/S' -Wait -PassThru
+            if ($p.ExitCode -ne 0) { throw "$product install failed with $($p.ExitCode)" }
+            $actual = Get-ItemPropertyValue "$registry\native.$product.Preview_is1" DisplayVersion
+            if ($actual -ne $version) { throw "Expected $product $version, found $actual" }
+            Write-Host "$product $actual installed"
+          }
+          function Install-Hub($release) {
+            $version = $release.tag_name.Substring(1)
+            $name = "Hub-Preview-Setup-$version-x64.exe"
+            $asset = @($release.assets | Where-Object name -eq $name)
+            if ($asset.Count -ne 1 -or $asset[0].digest -notmatch '^sha256:[a-f0-9]{64}$') { throw "Missing $name" }
+            $url = "https://github.com/native-rs/hub/releases/download/v$version"
+            Invoke-WebRequest "$url/$name" -OutFile $name
+            Install-Preview "$pwd\$name" ($asset[0].digest.Substring(7)) Hub $version
+            if (!(Test-Path "$hub\Hub.exe")) { throw 'Hub missing' }
+            Invoke-WebRequest "$url/packages.json" -OutFile "index-$version.json"
+            $index = Get-Content -Raw "index-$version.json" | ConvertFrom-Json
+            if (@($index.PSObject.Properties).Count -ne 9) { throw 'Unexpected bundle' }
+            foreach ($package in ($index.PSObject.Properties | ForEach-Object { $_.Value })) {
+              if ($package.file -notmatch '^[A-Za-z]+-Preview-Setup-\d+\.\d+\.\d+-x64\.exe$') { throw 'Invalid package name' }
+              $file = Get-Item "$hub\packages\$($package.file)"
+              if ($file.Length -ne $package.size -or (Get-FileHash $file.FullName).Hash -ne $package.sha256) { throw $file.Name }
+            }
+            if ($index.'native.clip'.file -ne "Clip-Preview-Setup-$($index.'native.clip'.version)-x64.exe") { throw 'Unexpected Clip installer' }
+            return $index.'native.clip'
+          }
+          Add-Type -AssemblyName System.Drawing
+          Add-Type -AssemblyName System.Windows.Forms
+          $shell = New-Object -ComObject WScript.Shell
+          function Test-Hub($view) {
+            $app = Start-Process "$hub\Hub.exe" -PassThru
+            try {
+              Start-Sleep 9
+              $app.Refresh()
+              if ($app.HasExited -or !$app.Responding -or !$app.MainWindowHandle) { throw 'No Hub window' }
+              [void]$shell.AppActivate($app.Id)
+              Start-Sleep -Milliseconds 500
+              $shell.SendKeys('^4')
+              Start-Sleep 3
+              $screen = [Windows.Forms.Screen]::PrimaryScreen.Bounds
+              $im = New-Object Drawing.Bitmap($screen.Width,$screen.Height)
+              $g = [Drawing.Graphics]::FromImage($im)
+              $g.CopyFromScreen(0,0,0,0,$screen.Size)
+              $im.Save("$pwd/$view.png",[Drawing.Imaging.ImageFormat]::Png)
+              $g.Dispose()
+              $im.Dispose()
+            } finally {
+              if (!$app.HasExited) { [void]$app.CloseMainWindow(); if (!$app.WaitForExit(6000)) { $app.Kill() } }
+            }
+          }
+          $api = 'https://api.github.com/repos/native-rs/hub/releases'
+          $base = Invoke-RestMethod "$api/tags/v0.6.0"
+          $latest = (Invoke-RestMethod "${api}?per_page=100") | Where-Object {
+            $_.prerelease -and !$_.draft -and $_.tag_name -match '^v\d+\.\d+\.\d+$' -and [version]$_.tag_name.Substring(1) -gt [version]'0.6.0'
+          } | Sort-Object { [version]$_.tag_name.Substring(1) } -Descending | Select-Object -First 1
+          if (!$latest) { throw 'Missing new release' }
+          $old = Install-Hub $base
+          Install-Preview "$hub\packages\$($old.file)" $old.sha256 Clip $old.version
+          $new = Install-Hub $latest
+          if ([version]$new.version -le [version]$old.version) { throw 'Expected a Clip upgrade' }
+          if ((Get-ItemPropertyValue "$registry\native.Clip.Preview_is1" DisplayVersion) -ne $old.version) { throw 'Clip was changed without confirmation' }
+          Test-Hub before
+          Install-Preview "$hub\packages\$($new.file)" $new.sha256 Clip $new.version
+          if (!(Test-Path "$clip\Buffer.exe")) { throw 'Clip missing' }
+          Test-Hub after
+      - uses: actions/upload-artifact@v5
+        with:
+          name: preview-upgrade
+          path: '*.png'
+          if-no-files-found: error
