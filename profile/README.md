@@ -7,14 +7,25 @@
 
 ## Скачать
 
-| Утилита | Выпуск |
-| --- | --- |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="./media/srez-dark.svg"><img src="./media/srez-light.svg" width="24" height="24" alt=""></picture> **Срез** | [Скачать для Windows](https://github.com/svlktv/srez/releases/latest) |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="./media/clip-dark.svg"><img src="./media/clip-light.svg" width="24" height="24" alt=""></picture> **Буфер** | [Скачать для Windows](https://github.com/svlktv/buffer/releases/latest) |
+**[Скачать Hub 0.6.0 Preview для Windows 11 x64](https://github.com/native-rs/hub/releases/download/v0.6.0/Hub-Preview-Setup-0.6.0-x64.exe)** · [SHA-256](https://github.com/native-rs/hub/releases/download/v0.6.0/Hub-Preview-Setup-0.6.0-x64.exe.sha256) · [Все выпуски](https://github.com/native-rs/hub/releases)
+
+В комплекте девять приложений. Открой Hub и выбери, какие установить. Можно скачать каждую программу отдельно.
+
+| Программа | Установщик | Контрольная сумма |
+| --- | --- | --- |
+| [Flow](https://github.com/native-rs/flow/releases/tag/v0.3.0) | [Скачать 0.3.0 Preview](https://github.com/native-rs/flow/releases/download/v0.3.0/Flow-Preview-Setup-0.3.0-x64.exe) | [SHA-256](https://github.com/native-rs/flow/releases/download/v0.3.0/Flow-Preview-Setup-0.3.0-x64.exe.sha256) |
+| [Run](https://github.com/native-rs/run/releases/tag/v0.2.0) | [Скачать 0.2.0 Preview](https://github.com/native-rs/run/releases/download/v0.2.0/Run-Preview-Setup-0.2.0-x64.exe) | [SHA-256](https://github.com/native-rs/run/releases/download/v0.2.0/Run-Preview-Setup-0.2.0-x64.exe.sha256) |
+| [Clip](https://github.com/native-rs/clip/releases/tag/v0.9.0) | [Скачать 0.9.0 Preview](https://github.com/native-rs/clip/releases/download/v0.9.0/Clip-Preview-Setup-0.9.0-x64.exe) | [SHA-256](https://github.com/native-rs/clip/releases/download/v0.9.0/Clip-Preview-Setup-0.9.0-x64.exe.sha256) |
+| [Срез](https://github.com/native-rs/srez/releases/tag/v0.1.16) | [Скачать 0.1.16 Preview](https://github.com/native-rs/srez/releases/download/v0.1.16/Srez-Preview-Setup-0.1.16-x64.exe) | [SHA-256](https://github.com/native-rs/srez/releases/download/v0.1.16/Srez-Preview-Setup-0.1.16-x64.exe.sha256) |
+| [Disk](https://github.com/native-rs/path/releases/tag/v0.3.5) | [Скачать 0.1.0 Preview](https://github.com/native-rs/path/releases/download/v0.3.5/Disk-Preview-Setup-0.1.0-x64.exe) | [SHA-256](https://github.com/native-rs/path/releases/download/v0.3.5/Disk-Preview-Setup-0.1.0-x64.exe.sha256) |
+| [Find](https://github.com/native-rs/path/releases/tag/v0.3.5) | [Скачать 0.1.0 Preview](https://github.com/native-rs/path/releases/download/v0.3.5/Find-Preview-Setup-0.1.0-x64.exe) | [SHA-256](https://github.com/native-rs/path/releases/download/v0.3.5/Find-Preview-Setup-0.1.0-x64.exe.sha256) |
+| [Path](https://github.com/native-rs/path/releases/tag/v0.3.5) | [Скачать 0.3.5 Preview](https://github.com/native-rs/path/releases/download/v0.3.5/Path-Preview-Setup-0.3.5-x64.exe) | [SHA-256](https://github.com/native-rs/path/releases/download/v0.3.5/Path-Preview-Setup-0.3.5-x64.exe.sha256) |
+| [Peek](https://github.com/native-rs/path/releases/tag/v0.3.5) | [Скачать 0.1.0 Preview](https://github.com/native-rs/path/releases/download/v0.3.5/Peek-Preview-Setup-0.1.0-x64.exe) | [SHA-256](https://github.com/native-rs/path/releases/download/v0.3.5/Peek-Preview-Setup-0.1.0-x64.exe.sha256) |
+| [Pack](https://github.com/native-rs/pack/releases/tag/v0.3.0) | [Скачать 0.3.0 Preview](https://github.com/native-rs/pack/releases/download/v0.3.0/Pack-Preview-Setup-0.3.0-x64.exe) | [SHA-256](https://github.com/native-rs/pack/releases/download/v0.3.0/Pack-Preview-Setup-0.3.0-x64.exe.sha256) |
 
 ## Компоненты
 
-В каталоге собраны и выпущенные программы, и планы. Публичные установщики есть у двух утилит из таблицы выше.
+В комплект входит лёгкая версия Path. [Path Rebuilt](https://github.com/native-rs/path/releases) развивается отдельно. Ctrl и Shift пока в планах.
 
 | | Компонент | Что делает |
 | :---: | :--- | :--- |
@@ -27,8 +38,6 @@
 | <picture><source media="(prefers-color-scheme: dark)" srcset="./media/flow-dark.svg"><img src="./media/flow-light.svg" width="24" height="24" alt=""></picture> | **Flow** | Копирование и перенос файлов, очередь операций |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="./media/srez-dark.svg"><img src="./media/srez-light.svg" width="24" height="24" alt=""></picture> | **Srez** | Снимки, разметка и запись экрана |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="./media/hub-dark.svg"><img src="./media/hub-light.svg" width="24" height="24" alt=""></picture> | **Hub** | Установка и обновление компонентов |
-
-Срез доступен по ссылке выше. Clip продолжит развитие Буфера. Path и Pack проходят закрытую проверку.
 
 ## Основа
 
