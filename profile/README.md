@@ -7,15 +7,15 @@
 
 ## Скачать
 
-**[Скачать Hub 0.6.0 Preview для Windows 11 x64](https://github.com/native-rs/hub/releases/download/v0.6.0/Hub-Preview-Setup-0.6.0-x64.exe)** · [SHA-256](https://github.com/native-rs/hub/releases/download/v0.6.0/Hub-Preview-Setup-0.6.0-x64.exe.sha256) · [Все выпуски](https://github.com/native-rs/hub/releases)
+**[Скачать Hub 0.6.2 Preview для Windows 11 x64](https://github.com/native-rs/hub/releases/download/v0.6.2/Hub-Preview-Setup-0.6.2-x64.exe)** · [SHA-256](https://github.com/native-rs/hub/releases/download/v0.6.2/Hub-Preview-Setup-0.6.2-x64.exe.sha256) · [Все выпуски](https://github.com/native-rs/hub/releases)
 
-В комплекте девять приложений. Открой Hub и выбери, какие установить. Можно скачать каждую программу отдельно.
+В комплекте девять приложений. Открой Hub и выбери, какие установить. Hub сам проверяет обновления приложений и собственную версию. Вход в GitHub не нужен. Установка начинается с твоего подтверждения.
 
 | Программа | Установщик | Контрольная сумма |
 | --- | --- | --- |
 | [Flow](https://github.com/native-rs/flow/releases/tag/v0.3.0) | [Скачать 0.3.0 Preview](https://github.com/native-rs/flow/releases/download/v0.3.0/Flow-Preview-Setup-0.3.0-x64.exe) | [SHA-256](https://github.com/native-rs/flow/releases/download/v0.3.0/Flow-Preview-Setup-0.3.0-x64.exe.sha256) |
 | [Run](https://github.com/native-rs/run/releases/tag/v0.2.0) | [Скачать 0.2.0 Preview](https://github.com/native-rs/run/releases/download/v0.2.0/Run-Preview-Setup-0.2.0-x64.exe) | [SHA-256](https://github.com/native-rs/run/releases/download/v0.2.0/Run-Preview-Setup-0.2.0-x64.exe.sha256) |
-| [Clip](https://github.com/native-rs/clip/releases/tag/v0.9.0) | [Скачать 0.9.0 Preview](https://github.com/native-rs/clip/releases/download/v0.9.0/Clip-Preview-Setup-0.9.0-x64.exe) | [SHA-256](https://github.com/native-rs/clip/releases/download/v0.9.0/Clip-Preview-Setup-0.9.0-x64.exe.sha256) |
+| [Clip](https://github.com/native-rs/clip/releases/tag/v0.9.1) | [Скачать 0.9.1 Preview](https://github.com/native-rs/clip/releases/download/v0.9.1/Clip-Preview-Setup-0.9.1-x64.exe) | [SHA-256](https://github.com/native-rs/clip/releases/download/v0.9.1/Clip-Preview-Setup-0.9.1-x64.exe.sha256) |
 | [Срез](https://github.com/native-rs/srez/releases/tag/v0.1.16) | [Скачать 0.1.16 Preview](https://github.com/native-rs/srez/releases/download/v0.1.16/Srez-Preview-Setup-0.1.16-x64.exe) | [SHA-256](https://github.com/native-rs/srez/releases/download/v0.1.16/Srez-Preview-Setup-0.1.16-x64.exe.sha256) |
 | [Disk](https://github.com/native-rs/path/releases/tag/v0.3.5) | [Скачать 0.1.0 Preview](https://github.com/native-rs/path/releases/download/v0.3.5/Disk-Preview-Setup-0.1.0-x64.exe) | [SHA-256](https://github.com/native-rs/path/releases/download/v0.3.5/Disk-Preview-Setup-0.1.0-x64.exe.sha256) |
 | [Find](https://github.com/native-rs/path/releases/tag/v0.3.5) | [Скачать 0.1.0 Preview](https://github.com/native-rs/path/releases/download/v0.3.5/Find-Preview-Setup-0.1.0-x64.exe) | [SHA-256](https://github.com/native-rs/path/releases/download/v0.3.5/Find-Preview-Setup-0.1.0-x64.exe.sha256) |
