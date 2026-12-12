@@ -25,7 +25,11 @@
 
 ## Компоненты
 
-В комплект входит лёгкая версия Path. [Path Rebuilt](https://github.com/native-rs/path/releases) развивается отдельно. Ctrl и Shift пока в планах.
+В Hub входит лёгкая версия Path. Полный проводник с DirectLook устанавливается отдельно.
+
+**[Скачать Path Rebuilt 0.3.60 Preview](https://github.com/native-rs/path/releases/download/v0.3.60/Path-Rebuilt-Preview-Setup-0.3.60.exe)** · [SHA-256](https://github.com/native-rs/path/releases/download/v0.3.60/Path-Rebuilt-Preview-Setup-0.3.60.exe.sha256) · [Все версии Path](https://github.com/native-rs/path/releases)
+
+Ctrl и Shift пока в планах.
 
 | | Компонент | Что делает |
 | :---: | :--- | :--- |

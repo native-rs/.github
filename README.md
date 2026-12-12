@@ -4,3 +4,5 @@
 </picture>
 
 Профиль организации [native-rs](https://github.com/native-rs). Баннер и знаки компонентов взяты из репозитория `design` и лежат в `profile/media`.
+
+[Как выпустить Preview для Windows](PREVIEW.md)
