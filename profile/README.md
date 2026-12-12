@@ -27,7 +27,7 @@
 
 В Hub входит лёгкая версия Path. Полный проводник с DirectLook устанавливается отдельно.
 
-**[Скачать Path Rebuilt 0.3.60 Preview](https://github.com/native-rs/path/releases/download/v0.3.60/Path-Rebuilt-Preview-Setup-0.3.60.exe)** · [SHA-256](https://github.com/native-rs/path/releases/download/v0.3.60/Path-Rebuilt-Preview-Setup-0.3.60.exe.sha256) · [Все версии Path](https://github.com/native-rs/path/releases)
+**[Установщики Path Rebuilt и SHA-256](https://github.com/native-rs/path/releases?q=%22Path+Rebuilt%22)** · [Лёгкий Path, Peek, Find и Disk](https://github.com/native-rs/path/releases?q=Peek)
 
 Ctrl и Shift пока в планах.
 
