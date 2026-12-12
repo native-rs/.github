@@ -7,7 +7,7 @@
 
 ## Скачать
 
-**[Скачать Hub 0.6.1 Preview для Windows 11 x64](https://github.com/native-rs/hub/releases/download/v0.6.1/Hub-Preview-Setup-0.6.1-x64.exe)** · [SHA-256](https://github.com/native-rs/hub/releases/download/v0.6.1/Hub-Preview-Setup-0.6.1-x64.exe.sha256) · [Все выпуски](https://github.com/native-rs/hub/releases)
+**[Скачать Hub 0.6.2 Preview для Windows 11 x64](https://github.com/native-rs/hub/releases/download/v0.6.2/Hub-Preview-Setup-0.6.2-x64.exe)** · [SHA-256](https://github.com/native-rs/hub/releases/download/v0.6.2/Hub-Preview-Setup-0.6.2-x64.exe.sha256) · [Все выпуски](https://github.com/native-rs/hub/releases)
 
 В комплекте девять приложений. Открой Hub и выбери, какие установить. Hub сам проверяет обновления приложений и собственную версию. Вход в GitHub не нужен. Установка начинается с твоего подтверждения.
 

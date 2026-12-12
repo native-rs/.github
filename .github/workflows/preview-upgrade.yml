@@ -34,7 +34,9 @@ jobs:
             $asset = @($release.assets | Where-Object name -eq $name)
             if ($asset.Count -ne 1 -or $asset[0].digest -notmatch '^sha256:[a-f0-9]{64}$') { throw "Missing $name" }
             $url = "https://github.com/native-rs/hub/releases/download/v$version"
-            Invoke-WebRequest "$url/$name" -OutFile $name
+            if (!(Test-Path -LiteralPath $name)) {
+              Invoke-WebRequest "$url/$name" -OutFile $name
+            }
             Install-Preview "$pwd\$name" ($asset[0].digest.Substring(7)) Hub $version
             if (!(Test-Path "$hub\Hub.exe")) { throw 'Hub missing' }
             Invoke-WebRequest "$url/packages.json" -OutFile "index-$version.json"
@@ -52,6 +54,29 @@ jobs:
           Add-Type -AssemblyName System.Windows.Forms
           $outDir = New-Item -ItemType Directory -Force "$env:RUNNER_TEMP/preview-check"
           $shell = New-Object -ComObject WScript.Shell
+          Add-Type -TypeDefinition @'
+          using System;
+          using System.Runtime.InteropServices;
+          [StructLayout(LayoutKind.Sequential)] public struct ClientPoint { public int X, Y; }
+          [StructLayout(LayoutKind.Sequential)] public struct ClientRect { public int Left, Top, Right, Bottom; }
+          public static class HubInput {
+            [DllImport("user32.dll")] public static extern bool ClientToScreen(IntPtr hwnd, ref ClientPoint p);
+            [DllImport("user32.dll")] public static extern bool GetClientRect(IntPtr hwnd, out ClientRect rect);
+            [DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y);
+            [DllImport("user32.dll")] public static extern void mouse_event(uint flags, uint x, uint y, uint data, UIntPtr info);
+          }
+          '@
+          function Invoke-HubClick([int]$right, [int]$y) {
+            $point = New-Object ClientPoint
+            $point.X = $width - $right
+            $point.Y = $y
+            [void][HubInput]::ClientToScreen($app.MainWindowHandle,[ref]$point)
+            [void][HubInput]::SetCursorPos($point.X,$point.Y)
+            Start-Sleep -Milliseconds 200
+            [HubInput]::mouse_event(2,0,0,0,[UIntPtr]::Zero)
+            [HubInput]::mouse_event(4,0,0,0,[UIntPtr]::Zero)
+            Start-Sleep -Milliseconds 600
+          }
           function Test-Hub($view) {
             $app = Start-Process "$hub\Hub.exe" -PassThru
             try {
@@ -65,10 +90,38 @@ jobs:
               $screen = [Windows.Forms.Screen]::PrimaryScreen.Bounds
               $im = New-Object Drawing.Bitmap($screen.Width,$screen.Height)
               $g = [Drawing.Graphics]::FromImage($im)
-              $g.CopyFromScreen(0,0,0,0,$screen.Size)
-              $capture = Join-Path $outDir.FullName ($view + '.png')
-              $im.Save($capture,[Drawing.Imaging.ImageFormat]::Png)
-              Write-Host "Saved $capture, $((Get-Item $capture).Length) bytes"
+              function Save-View($name) {
+                $g.CopyFromScreen(0,0,0,0,$screen.Size)
+                $capture = Join-Path $outDir.FullName ($name + '.png')
+                $im.Save($capture,[Drawing.Imaging.ImageFormat]::Png)
+              }
+              Save-View $view
+              if ($view -eq 'self') {
+                $rect = New-Object ClientRect
+                if (![HubInput]::GetClientRect($app.MainWindowHandle,[ref]$rect)) { throw 'No client area' }
+                $width = $rect.Right
+                # Click Download on the first update in the known 0.6.1 layout.
+                Invoke-HubClick 70 245
+                $assetName = "Hub-Preview-Setup-$($latest.tag_name.Substring(1))-x64.exe"
+                $asset = $latest.assets | Where-Object name -eq $assetName
+                $staged = "$env:LOCALAPPDATA\native\native.hub\updates\native-hub-*\$assetName"
+                $end = (Get-Date).AddSeconds(65)
+                do {
+                  Start-Sleep 1
+                  $found = Get-Item -Path $staged -ErrorAction SilentlyContinue
+                } until (($found -and $found.Length -eq $asset.size) -or (Get-Date) -ge $end)
+                Start-Sleep 2
+                Save-View 'download'
+                if (!$found -or (Get-FileHash $found.FullName).Hash -ne $asset.digest.Substring(7)) {
+                  throw 'Hub did not stage the published installer'
+                }
+                Copy-Item $found.FullName -Destination "$pwd\$assetName"
+                Invoke-HubClick 162 245
+                Save-View 'confirm'
+                $shell.SendKeys('{ESC}')
+                Start-Sleep -Milliseconds 500
+                if ($app.HasExited) { throw 'Unexpected installation without confirmation' }
+              }
               $g.Dispose()
               $im.Dispose()
             } finally {
@@ -82,7 +135,12 @@ jobs:
           } | Sort-Object { [version]$_.tag_name.Substring(1) } -Descending | Select-Object -First 1
           if (!$latest) { throw 'Missing new release' }
           $old = Install-Hub $base
-          Install-Preview "$hub\packages\$($old.file)" $old.sha256 Clip $old.version
+          Copy-Item "$hub\packages\$($old.file)" -Destination "$pwd\$($old.file)"
+          if ([version]$latest.tag_name.Substring(1) -gt [version]'0.6.1') {
+            $check = Install-Hub (Invoke-RestMethod "$api/tags/v0.6.1")
+            Test-Hub self
+          }
+          Install-Preview "$pwd\$($old.file)" $old.sha256 Clip $old.version
           $new = Install-Hub $latest
           if ([version]$new.version -le [version]$old.version) { throw 'Expected a Clip upgrade' }
           if ((Get-ItemPropertyValue "$registry\native.Clip.Preview_is1" DisplayVersion) -ne $old.version) { throw 'Clip was changed without confirmation' }
@@ -91,6 +149,7 @@ jobs:
           if (!(Test-Path "$clip\Buffer.exe")) { throw 'Clip missing' }
           Test-Hub after
       - uses: actions/upload-artifact@v5
+        if: always()
         with:
           name: preview-upgrade
           include-hidden-files: true

@@ -27,12 +27,16 @@
 
 В Hub входит лёгкая линия Path. Тег `v0.3.5` сохранён для первого комплекта. Дальше используй версию из `preview/Cargo.toml` для всего выпуска и версии из `preview/assets/*.json` для отдельных инструментов. [Порядок выпуска двух линий Path](https://github.com/native-rs/path/blob/main/PATH-LINES.md).
 
+## Обновление установленного Hub
+
+[Проверка обновления на Windows](https://github.com/native-rs/.github/actions/workflows/preview-upgrade.yml) запускается вручную. Она устанавливает ранний Preview, скачивает обновление через Hub 0.6.1, проверяет его SHA-256 и выполняет установку в тестовом профиле. До и после обновления Clip сохраняются снимки окна.
+
 ## Как проверить скачанный файл
 
 Скачай установщик и его файл `.sha256` в одну папку. Пример для PowerShell в этой папке
 
 ```powershell
-$file = 'Hub-Preview-Setup-0.6.1-x64.exe'
+$file = 'Hub-Preview-Setup-0.6.2-x64.exe'
 $expected = ((Get-Content -LiteralPath "$file.sha256" -Raw).Trim() -split '\s+')[0]
 $actual = (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash
 if ($actual -ne $expected) { throw 'Контрольная сумма не совпадает' }
