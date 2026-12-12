@@ -50,6 +50,7 @@ jobs:
           }
           Add-Type -AssemblyName System.Drawing
           Add-Type -AssemblyName System.Windows.Forms
+          $outDir = New-Item -ItemType Directory -Force "$env:RUNNER_TEMP/preview-check"
           $shell = New-Object -ComObject WScript.Shell
           function Test-Hub($view) {
             $app = Start-Process "$hub\Hub.exe" -PassThru
@@ -65,7 +66,9 @@ jobs:
               $im = New-Object Drawing.Bitmap($screen.Width,$screen.Height)
               $g = [Drawing.Graphics]::FromImage($im)
               $g.CopyFromScreen(0,0,0,0,$screen.Size)
-              $im.Save("$pwd/$view.png",[Drawing.Imaging.ImageFormat]::Png)
+              $capture = Join-Path $outDir.FullName ($view + '.png')
+              $im.Save($capture,[Drawing.Imaging.ImageFormat]::Png)
+              Write-Host "Saved $capture, $((Get-Item $capture).Length) bytes"
               $g.Dispose()
               $im.Dispose()
             } finally {
@@ -90,5 +93,6 @@ jobs:
       - uses: actions/upload-artifact@v5
         with:
           name: preview-upgrade
-          path: '*.png'
+          include-hidden-files: true
+          path: ${{ runner.temp }}/preview-check/*.png
           if-no-files-found: error
