@@ -1,44 +1,30 @@
-# Как выпустить Preview для Windows
+# Выпуски native. для Windows
 
-Версия задаётся в исходниках. После слияния в `main` GitHub Actions собирает установщик и публикует его вместе с файлом `.exe.sha256`. Тег создаётся автоматически. Выпуск получает отметку **Pre-release** и сохраняет текущий стабильный выпуск в **Latest**.
+**Скачать приложение:** [каталог организации](https://github.com/native-rs#скачать). Для основных приложений каталог ведёт на текущий обычный выпуск GitHub. Peek, Find и Disk публикуются тремя самостоятельными установщиками в отдельном [выпуске семейства light](https://github.com/native-rs/path/releases/tag/light-v0.3.7); `path/releases/latest` ведёт к полному Path.
 
-| Программа | Откуда берётся версия | Тег | Сборка |
-| --- | --- | --- | --- |
-| Hub | [`Cargo.toml`](https://github.com/native-rs/hub/blob/main/Cargo.toml) | `vX.Y.Z` | [Actions](https://github.com/native-rs/hub/actions/workflows/windows.yml) |
-| Flow | [`Cargo.toml`](https://github.com/native-rs/flow/blob/main/Cargo.toml) | `vX.Y.Z` | [Actions](https://github.com/native-rs/flow/actions/workflows/flow.yml) |
-| Clip | [`Cargo.toml`](https://github.com/native-rs/clip/blob/main/Cargo.toml) | `vX.Y.Z` | [Actions](https://github.com/native-rs/clip/actions/workflows/windows.yml) |
-| Run | [`Cargo.toml`](https://github.com/native-rs/run/blob/main/Cargo.toml) | `vX.Y.Z` | [Actions](https://github.com/native-rs/run/actions/workflows/windows.yml) |
-| Pack | [`Cargo.toml`](https://github.com/native-rs/pack/blob/main/Cargo.toml) | `vX.Y.Z` | [Actions](https://github.com/native-rs/pack/actions/workflows/pack.yml) |
-| Срез | [`release-version`](https://github.com/native-rs/srez/blob/main/release-version) | `vX.Y.Z` | [Actions](https://github.com/native-rs/srez/actions/workflows/release.yml) |
-| Path Rebuilt | [`installer/preview-version.txt`](https://github.com/native-rs/path/blob/main/installer/preview-version.txt) | `vX.Y.Z` | [Actions](https://github.com/native-rs/path/actions/workflows/windows.yml) |
-| Path из Hub, Peek, Find и Disk | [`preview/Cargo.toml`](https://github.com/native-rs/path/blob/main/preview/Cargo.toml) | `light-vX.Y.Z` | [Actions](https://github.com/native-rs/path/actions/workflows/lightweight.yml) |
+## Что считать выпущенным
 
-## Порядок выпуска
+1. Сверяйте тег, номер версии и список файлов в **Releases конкретного репозитория**. Мерж в `main`, зелёный CI и артефакт проверки сами по себе не публикуют установщик.
+2. **Pre-release** — признак выпуска в GitHub, а не слово в имени файла. Например, у обычного [Flow 0.3.7](https://github.com/native-rs/flow/releases/tag/v0.3.7) есть установщик `Flow-Preview-Setup-0.3.7-x64.exe`. При ручном обновлении выбирайте то же семейство установщика, что и у установленной версии.
+3. Сверьте приложенные EXE/MSI и контрольные суммы. У [Shell](https://github.com/native-rs/shell/releases/latest) контрольная сумма находится в `SHA256SUMS.txt`; остальные актуальные установщики имеют отдельные файлы `.sha256`. Проверка SHA-256 не равна проверке подписи издателя.
+4. Hub проверяет новые выпуски известных ему компонентов. Появление произвольного нового репозитория не добавляет приложение в каталог автоматически. Наличие установщика у компонента и его видимость в конкретной версии Hub — разные проверки.
 
-1. Укажи новую версию в формате `X.Y.Z`. Обнови связанные манифесты, ресурсы установщика и Cargo.lock. У Среза значения в `srez/Cargo.toml` и `srez-setup/Cargo.toml` должны совпадать с `release-version`.
-2. Объедини изменения с `main`. Проверь в Actions сборку и шаг публикации. Для повторного запуска после сбоя открой соответствующий workflow и выбери **Run workflow → main**.
-3. Проверь в Releases тег, установщик и контрольную сумму. Если версия уже выпущена, автоматизация проверит наличие файлов и сохранит опубликованный комплект. Для исправления уже вышедшего установщика подними версию.
+## Архивный процесс Preview
 
-## Комплект Hub
+Эта страница раньше описывала автоматическую публикацию Preview и комплекта Hub 0.6.0–0.6.2. [Инструкция в исторической ревизии](https://github.com/native-rs/.github/blob/c3ce66f7db837f047dfbd37c711f7d48a4ea62c9/PREVIEW.md) сохранена для воспроизведения ранних сборок. В частности, лёгкий Path из старого комплекта и Preview-маркировка не описывают текущее распределение. Для сегодняшней сборки следуйте workflow и настройкам публикации **того компонента, который выпускаете**, а не историческому правилу «мерж всегда делает Pre-release».
 
-После публикации компонента Hub найдёт его при следующей проверке. Для этого не нужно менять исходники Hub или пересобирать его. Можно сразу проверить вручную в разделе «Обновления» по F5.
+[Windows-проверка обновления раннего Preview](https://github.com/native-rs/.github/actions/workflows/preview-upgrade.yml) — исторический сценарий, а не проверка последнего релиза всего набора.
 
-При выпуске самого Hub [скрипт сборки](https://github.com/native-rs/hub/blob/main/scripts/resolve-preview.py) подбирает актуальные совместимые Preview из публичных Releases. Он сверяет размер и SHA-256 каждого файла, обновляет индекс в рабочей копии сборки и встраивает его в Hub. В релизе Hub файл `packages.json` содержит точный состав офлайн-комплекта. Установленный Hub предложит более свежий выпуск из сети, если он уже появился.
+## Проверить загруженный файл
 
-В Hub входит лёгкая линия Path. Тег `v0.3.5` сохранён для первого комплекта. Дальше используй версию из `preview/Cargo.toml` для всего выпуска и версии из `preview/assets/*.json` для отдельных инструментов. [Порядок выпуска двух линий Path](https://github.com/native-rs/path/blob/main/PATH-LINES.md).
-
-## Обновление установленного Hub
-
-[Проверка обновления на Windows](https://github.com/native-rs/.github/actions/workflows/preview-upgrade.yml) запускается вручную. Она устанавливает ранний Preview, скачивает обновление через Hub 0.6.1, проверяет его SHA-256 и выполняет установку в тестовом профиле. До и после обновления Clip сохраняются снимки окна.
-
-## Как проверить скачанный файл
-
-Скачай установщик и его файл `.sha256` в одну папку. Пример для PowerShell в этой папке
+Для установщика с соседним `.sha256` откройте PowerShell в папке загрузки:
 
 ```powershell
-$file = 'Hub-Preview-Setup-0.6.2-x64.exe'
+$file = Read-Host 'Имя скачанного установщика, включая расширение'
 $expected = ((Get-Content -LiteralPath "$file.sha256" -Raw).Trim() -split '\s+')[0]
 $actual = (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash
 if ($actual -ne $expected) { throw 'Контрольная сумма не совпадает' }
 "SHA-256 совпадает"
 ```
+
+Для Shell сравните вывод `Get-FileHash` с записью для того же имени в `SHA256SUMS.txt` из того же выпуска.
