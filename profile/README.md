@@ -7,41 +7,28 @@
 
 ## Скачать
 
-**[Скачать Hub 0.6.2 Preview для Windows 11 x64](https://github.com/native-rs/hub/releases/download/v0.6.2/Hub-Preview-Setup-0.6.2-x64.exe)** · [SHA-256](https://github.com/native-rs/hub/releases/download/v0.6.2/Hub-Preview-Setup-0.6.2-x64.exe.sha256) · [Все выпуски](https://github.com/native-rs/hub/releases)
+**[Скачать Hub для Windows x64](https://github.com/native-rs/hub/releases/latest)**: в разделе **Assets** выбери обычный `Hub-Setup-…-x64.exe`, если ставишь впервые. Hub предложит приложения на выбор и проверит обновления. Вход в GitHub не нужен.
 
-В комплекте девять приложений. Открой Hub и выбери, какие установить. Hub сам проверяет обновления приложений и собственную версию. Вход в GitHub не нужен. Установка начинается с твоего подтверждения.
+Нужен только один инструмент? Открой его выпуск в таблице ниже. Остальные приложения устанавливать не нужно.
 
-| Программа | Установщик | Контрольная сумма |
-| --- | --- | --- |
-| [Flow](https://github.com/native-rs/flow/releases/tag/v0.3.0) | [Скачать 0.3.0 Preview](https://github.com/native-rs/flow/releases/download/v0.3.0/Flow-Preview-Setup-0.3.0-x64.exe) | [SHA-256](https://github.com/native-rs/flow/releases/download/v0.3.0/Flow-Preview-Setup-0.3.0-x64.exe.sha256) |
-| [Run](https://github.com/native-rs/run/releases/tag/v0.2.0) | [Скачать 0.2.0 Preview](https://github.com/native-rs/run/releases/download/v0.2.0/Run-Preview-Setup-0.2.0-x64.exe) | [SHA-256](https://github.com/native-rs/run/releases/download/v0.2.0/Run-Preview-Setup-0.2.0-x64.exe.sha256) |
-| [Clip](https://github.com/native-rs/clip/releases/tag/v0.9.1) | [Скачать 0.9.1 Preview](https://github.com/native-rs/clip/releases/download/v0.9.1/Clip-Preview-Setup-0.9.1-x64.exe) | [SHA-256](https://github.com/native-rs/clip/releases/download/v0.9.1/Clip-Preview-Setup-0.9.1-x64.exe.sha256) |
-| [Срез](https://github.com/native-rs/srez/releases/tag/v0.1.16) | [Скачать 0.1.16 Preview](https://github.com/native-rs/srez/releases/download/v0.1.16/Srez-Preview-Setup-0.1.16-x64.exe) | [SHA-256](https://github.com/native-rs/srez/releases/download/v0.1.16/Srez-Preview-Setup-0.1.16-x64.exe.sha256) |
-| [Disk](https://github.com/native-rs/path/releases/tag/v0.3.5) | [Скачать 0.1.0 Preview](https://github.com/native-rs/path/releases/download/v0.3.5/Disk-Preview-Setup-0.1.0-x64.exe) | [SHA-256](https://github.com/native-rs/path/releases/download/v0.3.5/Disk-Preview-Setup-0.1.0-x64.exe.sha256) |
-| [Find](https://github.com/native-rs/path/releases/tag/v0.3.5) | [Скачать 0.1.0 Preview](https://github.com/native-rs/path/releases/download/v0.3.5/Find-Preview-Setup-0.1.0-x64.exe) | [SHA-256](https://github.com/native-rs/path/releases/download/v0.3.5/Find-Preview-Setup-0.1.0-x64.exe.sha256) |
-| [Path](https://github.com/native-rs/path/releases/tag/v0.3.5) | [Скачать 0.3.5 Preview](https://github.com/native-rs/path/releases/download/v0.3.5/Path-Preview-Setup-0.3.5-x64.exe) | [SHA-256](https://github.com/native-rs/path/releases/download/v0.3.5/Path-Preview-Setup-0.3.5-x64.exe.sha256) |
-| [Peek](https://github.com/native-rs/path/releases/tag/v0.3.5) | [Скачать 0.1.0 Preview](https://github.com/native-rs/path/releases/download/v0.3.5/Peek-Preview-Setup-0.1.0-x64.exe) | [SHA-256](https://github.com/native-rs/path/releases/download/v0.3.5/Peek-Preview-Setup-0.1.0-x64.exe.sha256) |
-| [Pack](https://github.com/native-rs/pack/releases/tag/v0.3.0) | [Скачать 0.3.0 Preview](https://github.com/native-rs/pack/releases/download/v0.3.0/Pack-Preview-Setup-0.3.0-x64.exe) | [SHA-256](https://github.com/native-rs/pack/releases/download/v0.3.0/Pack-Preview-Setup-0.3.0-x64.exe.sha256) |
+Для ручного обновления выбирай тот же тип установщика, что и при первой установке. У выпусков с несколькими вариантами `Preview-Setup` обозначает установщик native., а не статус выпуска. Чтобы сверить SHA-256, возьми рядом с установщиком файл `.sha256`; у Shell суммы собраны в `SHA256SUMS.txt`.
 
 ## Компоненты
 
-В Hub входит лёгкая версия Path. Полный проводник с DirectLook устанавливается отдельно.
+| | Выпуск | Для чего |
+| :---: | :--- | :--- |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="./media/path-dark.svg"><img src="./media/path-light.svg" width="24" height="24" alt=""></picture> | **[Path](https://github.com/native-rs/path/releases/latest)** | Файловый менеджер |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="./media/pack-dark.svg"><img src="./media/pack-light.svg" width="24" height="24" alt=""></picture> | **[Pack](https://github.com/native-rs/pack/releases/latest)** | Просмотр, создание и распаковка ZIP |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="./media/flow-dark.svg"><img src="./media/flow-light.svg" width="24" height="24" alt=""></picture> | **[Flow](https://github.com/native-rs/flow/releases/latest)** | Копирование и перенос файлов, очередь операций |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="./media/run-dark.svg"><img src="./media/run-light.svg" width="24" height="24" alt=""></picture> | **[Run](https://github.com/native-rs/run/releases/latest)** | Запуск программ и поиск |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="./media/clip-dark.svg"><img src="./media/clip-light.svg" width="24" height="24" alt=""></picture> | **[Clip](https://github.com/native-rs/clip/releases/latest)** | История буфера обмена |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="./media/srez-dark.svg"><img src="./media/srez-light.svg" width="24" height="24" alt=""></picture> | **[Срез](https://github.com/native-rs/srez/releases/latest)** | Снимки, разметка и запись экрана |
+| | **[Peek, Find и Disk](https://github.com/native-rs/path/releases/tag/light-v0.3.7)** | Три отдельных установщика: предпросмотр файлов, поиск и карта диска. Полный Path скачивается отдельно по ссылке выше. |
+| | **[Shell](https://github.com/native-rs/shell/releases/latest)** | Необязательные панель и меню запуска рядом с Проводником. Не заменяет оболочку при входе в Windows. |
 
-**[Установщики Path Rebuilt и SHA-256](https://github.com/native-rs/path/releases?q=%22Path+Rebuilt%22)** · [Лёгкий Path, Peek, Find и Disk](https://github.com/native-rs/path/releases?q=Peek)
+Чтобы Hub мог освободить или вернуть Win+V у Clip и Win+Shift+S у Среза без перезапуска, нужен их установщик native. и разрешение в самом приложении. У обычных Setup и MSI переключатель меняет только связь с native., а не системное сочетание клавиш.
 
 Ctrl и Shift пока в планах.
-
-| | Компонент | Что делает |
-| :---: | :--- | :--- |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="./media/path-dark.svg"><img src="./media/path-light.svg" width="24" height="24" alt=""></picture> | **Path** | Файловый менеджер |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="./media/clip-dark.svg"><img src="./media/clip-light.svg" width="24" height="24" alt=""></picture> | **Clip** | История буфера обмена |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="./media/run-dark.svg"><img src="./media/run-light.svg" width="24" height="24" alt=""></picture> | **Run** | Запуск программ и поиск |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="./media/ctrl-dark.svg"><img src="./media/ctrl-light.svg" width="24" height="24" alt=""></picture> | **Ctrl** | Быстрые настройки: звук, яркость, сеть |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="./media/shift-dark.svg"><img src="./media/shift-light.svg" width="24" height="24" alt=""></picture> | **Shift** | Раскладка окон |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="./media/pack-dark.svg"><img src="./media/pack-light.svg" width="24" height="24" alt=""></picture> | **Pack** | Просмотр, создание и распаковка ZIP |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="./media/flow-dark.svg"><img src="./media/flow-light.svg" width="24" height="24" alt=""></picture> | **Flow** | Копирование и перенос файлов, очередь операций |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="./media/srez-dark.svg"><img src="./media/srez-light.svg" width="24" height="24" alt=""></picture> | **Srez** | Снимки, разметка и запись экрана |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="./media/hub-dark.svg"><img src="./media/hub-light.svg" width="24" height="24" alt=""></picture> | **Hub** | Установка и обновление компонентов |
 
 ## Основа
 
