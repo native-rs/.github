@@ -23,7 +23,7 @@
 | <picture><source media="(prefers-color-scheme: dark)" srcset="./media/run-dark.svg"><img src="./media/run-light.svg" width="24" height="24" alt=""></picture> | **[Run](https://github.com/native-rs/run/releases/latest)** | Запуск программ и поиск |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="./media/clip-dark.svg"><img src="./media/clip-light.svg" width="24" height="24" alt=""></picture> | **[Clip](https://github.com/native-rs/clip/releases/latest)** | История буфера обмена |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="./media/srez-dark.svg"><img src="./media/srez-light.svg" width="24" height="24" alt=""></picture> | **[Срез](https://github.com/native-rs/srez/releases/latest)** | Снимки, разметка и запись экрана |
-| | **[Peek, Find и Disk](https://github.com/native-rs/path/releases/tag/light-v0.3.7)** | Три отдельных установщика: предпросмотр файлов, поиск и карта диска. Полный Path скачивается отдельно по ссылке выше. |
+| | **[Peek, Find и Disk](https://github.com/native-rs/path/releases/tag/light-v0.3.8)** | Три отдельных установщика: предпросмотр файлов, поиск и карта диска. Полный Path скачивается отдельно по ссылке выше. |
 | | **[Shell](https://github.com/native-rs/shell/releases/latest)** | Необязательные панель и меню запуска рядом с Проводником. Не заменяет оболочку при входе в Windows. |
 
 Чтобы Hub мог освободить или вернуть Win+V у Clip и Win+Shift+S у Среза без перезапуска, нужен их установщик native. и разрешение в самом приложении. У обычных Setup и MSI переключатель меняет только связь с native., а не системное сочетание клавиш.
